@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - POWER BOT</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>👑 POWER BOT</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item active">
+                    <span>📊</span> Overview
+                </a>
+                <a href="/settings" class="nav-item">
+                    <span>⚙️</span> Settings
+                </a>
+                <a href="/logs" class="nav-item">
+                    <span>📜</span> Logs
+                </a>
+                <a href="/tickets" class="nav-item">
+                    <span>🎫</span> Tickets
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="user-info">
+                    <% if (user) { %>
+                        <img src="<%= user.avatar %>" alt="<%= user.username %>" class="avatar">
+                        <span><%= user.username %></span>
+                    <% } %>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+                <h1>Dashboard</h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Servers</h3>
+                        <p class="stat-value" id="server-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Members</h3>
+                        <p class="stat-value" id="member-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tickets</h3>
+                        <p class="stat-value" id="ticket-count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Warnings</h3>
+                        <p class="stat-value" id="warning-count">0</p>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <p>No recent activity</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logs - POWER BOT</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>👑 POWER BOT</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item">
+                    <span>📊</span> Overview
+                </a>
+                <a href="/settings" class="nav-item">
+                    <span>⚙️</span> Settings
+                </a>
+                <a href="/logs" class="nav-item active">
+                    <span>📜</span> Logs
+                </a>
+                <a href="/tickets" class="nav-item">
+                    <span>🎫</span> Tickets
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="user-info">
+                    <% if (user) { %>
+                        <img src="<%= user.avatar %>" alt="<%= user.username %>" class="avatar">
+                        <span><%= user.username %></span>
+                    <% } %>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+                <h1>Server Logs</h1>
+
+                <div class="logs-filter">
+                    <select id="log-type-filter">
+                        <option value="">All Logs</option>
+                        <option value="moderation">Moderation</option>
+                        <option value="member">Member</option>
+                        <option value="message">Message</option>
+                        <option value="voice">Voice</option>
+                    </select>
+                    <input type="date" id="log-date-filter" placeholder="Filter by date">
+                </div>
+
+                <div class="logs-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Date</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-body">
+                            <tr>
+                                <td colspan="5">No logs found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/logs.js"></script>
+</body>
+</html>

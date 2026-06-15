@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets - POWER BOT</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>👑 POWER BOT</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/dashboard" class="nav-item">
+                    <span>📊</span> Overview
+                </a>
+                <a href="/settings" class="nav-item">
+                    <span>⚙️</span> Settings
+                </a>
+                <a href="/logs" class="nav-item">
+                    <span>📜</span> Logs
+                </a>
+                <a href="/tickets" class="nav-item active">
+                    <span>🎫</span> Tickets
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="user-info">
+                    <% if (user) { %>
+                        <img src="<%= user.avatar %>" alt="<%= user.username %>" class="avatar">
+                        <span><%= user.username %></span>
+                    <% } %>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+                <h1>Tickets</h1>
+
+                <div class="tickets-filter">
+                    <select id="ticket-status-filter">
+                        <option value="">All Tickets</option>
+                        <option value="open">Open</option>
+                        <option value="closed">Closed</option>
+                        <option value="on-hold">On Hold</option>
+                    </select>
+                    <input type="search" id="ticket-search" placeholder="Search tickets...">
+                </div>
+
+                <div class="tickets-grid">
+                    <div class="ticket-card">
+                        <div class="ticket-header">
+                            <h3>#1 - Support Request</h3>
+                            <span class="ticket-status open">Open</span>
+                        </div>
+                        <div class="ticket-body">
+                            <p><strong>Created by:</strong> User#0001</p>
+                            <p><strong>Created at:</strong> 2024-06-15</p>
+                            <p><strong>Messages:</strong> 5</p>
+                        </div>
+                        <div class="ticket-actions">
+                            <button class="btn-small btn-primary">View</button>
+                            <button class="btn-small btn-danger">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/tickets.js"></script>
+</body>
+</html>

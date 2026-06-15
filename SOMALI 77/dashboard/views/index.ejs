@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POWER BOT - Discord Bot Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>👑 POWER BOT</h1>
+            </div>
+            <div class="nav-items">
+                <% if (user) { %>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/settings">Settings</a>
+                    <a href="/logs">Logs</a>
+                    <a href="/logout" class="btn-logout">Logout</a>
+                <% } else { %>
+                    <a href="/login" class="btn-primary">Login with Discord</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Welcome to POWER BOT</h1>
+            <p>A comprehensive Discord bot for moderation, tickets, voice systems, and more</p>
+            
+            <% if (!user) { %>
+                <a href="/login" class="btn-primary btn-large">Get Started</a>
+            <% } else { %>
+                <a href="/dashboard" class="btn-primary btn-large">Go to Dashboard</a>
+            <% } %>
+        </section>
+
+        <section class="features">
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🛡️ Moderation</h3>
+                    <p>Ban, kick, timeout, warn, and jail members</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎫 Tickets</h3>
+                    <p>Ticket system with support and management</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📜 Logging</h3>
+                    <p>Complete server logging and tracking</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎙️ Voice</h3>
+                    <p>Join to create and voice management</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👋 Welcome</h3>
+                    <p>Welcome and goodbye messages</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚀 Boost</h3>
+                    <p>Boost messages and rewards</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 POWER BOT. All rights reserved.</p>
+    </footer>
+</body>
+</html>
